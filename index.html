@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অর্ডার বট</title>
+<style>
+body{font-family:sans-serif;max-width:480px;margin:20px auto;padding:10px}
+input,textarea,button{width:100%;padding:10px;margin:6px 0;font-size:16px;box-sizing:border-box}
+button{background:#1a7f37;color:#fff;border:0;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="login">
+<h2>অ্যাডমিন লগ ইন</h2>
+<input id="pw" type="password" placeholder="পাসওয়ার্ড">
+<button onclick="login()">লগ ইন</button>
+</div>
+<div id="panel" style="display:none">
+<h2>অ্যাডমিন প্যানেল</h2>
+<p>প্রোডাক্ট ও দাম লিখুন (প্রতি লাইনে একটি):</p>
+<textarea id="products" rows="8" placeholder="শার্ট - ৫০০ টাকা"></textarea>
+<p>এআই-এর জন্য নির্দেশনা:</p>
+<textarea id="rules" rows="5" placeholder="ভদ্রভাবে বাংলায় উত্তর দাও"></textarea>
+<button onclick="save()">সেভ করুন</button>
+<button onclick="logout()" style="background:#999">লগ আউট</button>
+</div>
+<script>
+var ADMIN_PASSWORD="1234";
+function login(){
+if(document.getElementById('pw').value===ADMIN_PASSWORD){
+document.getElementById('login').style.display='none';
+document.getElementById('panel').style.display='block';
+document.getElementById('products').value=localStorage.getItem('products')||'';
+document.getElementById('rules').value=localStorage.getItem('rules')||'';
+}else{alert('ভুল পাসওয়ার্ড');}
+}
+function save(){
+localStorage.setItem('products',document.getElementById('products').value);
+localStorage.setItem('rules',document.getElementById('rules').value);
+alert('সেভ হয়েছে');
+}
+function logout(){location.reload();}
+</script>
+</body>
+</html>earseF
